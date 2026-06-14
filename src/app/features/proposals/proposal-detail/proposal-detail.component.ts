@@ -100,9 +100,14 @@ import { ToastService } from '../../../services/toast.service';
             @if(p()!.occupation){<div><dt class="text-xs text-slate-400 mb-0.5">Occupation</dt><dd class="text-sm text-slate-700">{{ p()!.occupation }}</dd></div>}
             @if(p()!.annualIncome){<div><dt class="text-xs text-slate-400 mb-0.5">Annual Income</dt><dd class="text-sm font-semibold text-slate-800">{{ fmtCurr(p()!.annualIncome!) }}</dd></div>}
           </dl>
-          @if(p()!.address?.city||p()!.address?.street){
-            <div class="mt-4 pt-4 border-t border-slate-100"><h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Address</h4><p class="text-sm text-slate-700">{{ [p()!.address?.street, p()!.address?.city, p()!.address?.state, p()!.address?.pinCode].filter(Boolean).join(', ') }}</p></div>
-          }
+       @if(p()!.address?.city||p()!.address?.street){
+  <div class="mt-4 pt-4 border-t border-slate-100">
+    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Address</h4>
+    <p class="text-sm text-slate-700">
+      {{ formatAddress(p()!.address) }}
+    </p>
+  </div>
+}
         </div>
         @if(p()!.nomineeName){
           <div class="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
@@ -171,4 +176,16 @@ export class ProposalDetailComponent implements OnInit {
   fmtCurr(n:number){return'₹'+(n??0).toLocaleString('en-IN');}
   badge(s:string){const m:Record<string,string>={Draft:'bg-slate-100 text-slate-600 border-slate-200',Submitted:'bg-blue-50 text-blue-700 border-blue-200','Under Review':'bg-amber-50 text-amber-700 border-amber-200',Approved:'bg-green-50 text-green-700 border-green-200',Rejected:'bg-red-50 text-red-600 border-red-200','Converted to Policy':'bg-emerald-50 text-emerald-700 border-emerald-200'};return 'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold border '+(m[s]??'bg-slate-100 text-slate-600 border-slate-200');}
   stageClass(stage:string){const cur=this.p()?.status;if(cur===stage)return 'bg-cyan-600 text-white';const idx=this.workflow.indexOf(stage);const curIdx=this.workflow.indexOf(cur);if(idx<curIdx)return 'bg-emerald-50 text-emerald-700 border border-emerald-200';return 'bg-slate-50 text-slate-400 border border-slate-200';}
+  formatAddress(address: any): string {
+  if (!address) return '—';
+
+  return [
+    address?.street,
+    address?.city,
+    address?.state,
+    address?.pinCode
+  ]
+    .filter(item => !!item)
+    .join(', ');
+}
 }

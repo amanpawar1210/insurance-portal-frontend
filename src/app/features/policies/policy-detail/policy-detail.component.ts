@@ -53,9 +53,16 @@ import { ToastService } from '../../../services/toast.service';
             @if(pol()!.occupation){<div><dt class="text-xs text-slate-400 mb-0.5">Occupation</dt><dd class="text-sm text-slate-700">{{ pol()!.occupation }}</dd></div>}
             @if(pol()!.annualIncome){<div><dt class="text-xs text-slate-400 mb-0.5">Annual Income</dt><dd class="text-sm font-semibold text-slate-800">{{ fmtCurr(pol()!.annualIncome!) }}</dd></div>}
           </dl>
-          @if(pol()!.address?.city||pol()!.address?.street){
-            <div class="mt-4 pt-4 border-t border-slate-100"><h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Address</h4><p class="text-sm text-slate-700">{{ [pol()!.address?.street, pol()!.address?.city, pol()!.address?.state, pol()!.address?.pinCode].filter(Boolean).join(', ') }}</p></div>
-          }
+        @if(pol()!.address?.city||pol()!.address?.street){
+  <div class="mt-4 pt-4 border-t border-slate-100">
+    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+      Address
+    </h4>
+    <p class="text-sm text-slate-700">
+      {{ formatAddress(pol()!.address) }}
+    </p>
+  </div>
+}
         </div>
         @if(pol()!.nomineeName){
           <div class="bg-white rounded-2xl border border-slate-100 shadow-card p-6">
@@ -131,4 +138,17 @@ export class PolicyDetailComponent implements OnInit {
   fmtDate(d:string){try{return d?new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'—'}catch{return'—';}}
   fmtCurr(n:number){return'₹'+(n??0).toLocaleString('en-IN');}
   badge(s:string){const m:Record<string,string>={Active:'bg-emerald-50 text-emerald-700 border-emerald-200',Pending:'bg-amber-50 text-amber-700 border-amber-200',Expired:'bg-red-50 text-red-600 border-red-200',Cancelled:'bg-slate-100 text-slate-600 border-slate-200'};return'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold border '+(m[s]??'bg-slate-100 text-slate-600 border-slate-200');}
+  formatAddress(address: any): string {
+  if (!address) return '—';
+
+  return [
+    address?.street,
+    address?.city,
+    address?.state,
+    address?.pinCode
+  ]
+    .filter(item => !!item)
+    .join(', ');
+}
+
 }
